@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Independent advisory on technology, product and organizational leadership for executive teams and investors in robotics and physical AI. Zürich.">
+<meta name="description" content="Independent advisory that helps executive teams and investors make sound decisions on technology, product and organizational leadership in robotics and physical AI. Zürich.">
 <link rel="icon" href="img/monogram.svg">
 <title>MacKenzie Executive Advisory</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,11 +154,22 @@ section.pad{padding-block:clamp(48px,6.4vw,86px)}
 .band figure{margin:0;--dwell:7s}
 .show-frame{position:relative;overflow:hidden;height:clamp(220px,41vw,600px);
   background:var(--rule)}
-.show-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  object-position:var(--pos,50% 40%);transform-origin:var(--pos,50% 40%);
-  opacity:0;transition:opacity 1.8s ease-in-out}
-.show-frame img.on{opacity:1;animation:drift calc(var(--dwell) + 1.8s) linear both}
+.show-frame>*{position:absolute;inset:0;width:100%;height:100%;
+  transform-origin:var(--pos,50% 40%);opacity:0;transition:opacity 1.8s ease-in-out}
+.show-frame img{object-fit:cover;object-position:var(--pos,50% 40%)}
+.show-frame>.on{opacity:1;animation:drift calc(var(--dwell) + 1.8s) linear both}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* collage slide: a = group, b = selfie, c = panel, d = talk */
+.collage{display:grid;gap:6px;background:var(--ground);grid-template-columns:repeat(50,1fr);
+  grid-template-rows:1.25fr 1fr}
+.collage img{width:100%;height:100%;min-width:0;min-height:0}
+.collage .a{grid-area:1/1/2/34} .collage .b{grid-area:1/34/2/51}
+.collage .c{grid-area:2/1/3/30} .collage .d{grid-area:2/30/3/51}
+@media (min-width:1800px){
+  .collage{grid-template-rows:1fr 1fr}
+  .collage .a{grid-area:1/1/3/30} .collage .c{grid-area:1/30/2/51}
+  .collage .b{grid-area:2/30/3/40} .collage .d{grid-area:2/40/3/51}
+}
 .show-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding-top:10px}
 .band figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
@@ -181,7 +192,23 @@ section.pad{padding-block:clamp(48px,6.4vw,86px)}
 .show-pp svg{width:10px;height:10px;fill:currentColor}
 .show-pp .i-play,.show.held .show-pp .i-pause{display:none}
 .show.held .show-pp .i-play{display:block}
-.show.paused .show-frame img.on,.show.paused .show-dot.on i{animation-play-state:paused}
+.show.paused .show-frame>.on,.show.paused .show-dot.on i{animation-play-state:paused}
+
+.collage.pair{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+/* Nio: the left photo keeps its full height (head and robot); the close-up fills the rest */
+.collage.nio{display:flex}
+.collage.nio img:first-child{flex:none;width:auto;aspect-ratio:1.62}
+.collage.nio img:last-child{flex:1;width:0}
+@media (max-width:440px){.collage.nio img:first-child{width:100%;aspect-ratio:auto}
+  .collage.nio img:last-child{display:none}}
+
+/* ---- ecosystem photo grid ---- */
+.eco{list-style:none;margin:clamp(20px,2.6vw,30px) 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:22px 10px}
+.eco img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:9px}
+.eco b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.eco span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.eco{grid-template-columns:1fr 1fr}}
 
 /* ---- contact ---- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;
@@ -244,7 +271,7 @@ footer{background:var(--block-bg);color:var(--block-fg)}
     <div>
       <p class="label"><span class="mark"></span>Independent advisory &middot; Zürich</p>
       <h1 class="lede">Clear-eyed judgement on technology, product, and organizational leadership.</h1>
-      <p class="sub">For executive teams and investors in robotics, physical AI, and complex engineered products.</p>
+      <p class="sub">I help executive teams and investors make better decisions in robotics, physical AI, and complex engineered products.</p>
     </div>
     <figure>
       <div class="mosaic">
@@ -299,14 +326,24 @@ footer{background:var(--block-bg);color:var(--block-fg)}
   <div class="band">
     <figure class="show" aria-roledescription="carousel" aria-label="Recent engagements and appearances">
       <div class="show-frame">
-        <img class="on" src="img/show-davos-2026-1200.jpg" srcset="img/show-davos-2026-1200.jpg 1200w, img/show-davos-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:45% 15%" data-cap="Moderating a robotics CEO roundtable &mdash; AI House Davos, during WEF 2026" alt="Robert MacKenzie with the CEOs of his physical AI and robotics panel at AI House Davos">
-        <img src="img/show-summit-2026-1200.jpg" srcset="img/show-summit-2026-1200.jpg 1200w, img/show-summit-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 64%" data-cap="Panel moderation &mdash; Machine Intelligence Summit, 2026" alt="Robert MacKenzie on stage with the panel, giving a thumbs-up">
-        <img src="img/show-lab-2026-1200.jpg" srcset="img/show-lab-2026-1200.jpg 1200w, img/show-lab-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:40% 52%" data-cap="Advisory board &mdash; Nio Robotics, France, 2026" alt="Robert MacKenzie at a test rig in the Nio Robotics lab, with an ARU robot in the foreground">
-        <img src="img/show-ceibs-2026-1200.jpg" srcset="img/show-ceibs-2026-1200.jpg 1200w, img/show-ceibs-2026.jpg 1600w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 54%" data-cap="Executive teaching &mdash; CEIBS DBA, 2026" alt="Robert MacKenzie teaching an executive programme at CEIBS">
+        <div class="collage on" role="img" style="--pos:40% 40%" data-cap="Davos during WEF 2026 &mdash; moderating a robotics CEO roundtable at AI House, joining sessions on AI" aria-label="Four photos from Davos during WEF 2026: Robert MacKenzie with the CEOs of his robotics roundtable, at AI House with another guest, and two sessions seen from the audience">
+          <img class="a" src="img/show-davos-2026-1200.jpg" srcset="img/show-davos-2026-1200.jpg 1200w, img/show-davos-2026.jpg 2000w" sizes="66vw" loading="lazy" decoding="async" style="--pos:52% 8%" alt="">
+          <img class="b" src="img/davos-aihouse-2026.jpg" loading="lazy" decoding="async" style="--pos:50% 58%" alt="">
+          <img class="c" src="img/davos-panel-2026.jpg" loading="lazy" decoding="async" style="--pos:50% 72%" alt="">
+          <img class="d" src="img/davos-talk-2026.jpg" loading="lazy" decoding="async" style="--pos:50% 45%" alt="">
+        </div>
         <img src="img/show-keynote-2026-1200.jpg" srcset="img/show-keynote-2026-1200.jpg 1200w, img/show-keynote-2026.jpg 2400w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 40%" data-cap="Keynote &mdash; Robotics on the Rise, 2026" alt="Robert MacKenzie giving a keynote to a full room">
-        <img src="img/show-pingpong-2026-1200.jpg" srcset="img/show-pingpong-2026-1200.jpg 1200w, img/show-pingpong-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:81% 60%" data-cap="Playing table tennis against a robot, 2026" alt="Robert MacKenzie playing table tennis against a robot arm, the robot leading 1:0">
-        <img src="img/show-stuttgart-2026-1200.jpg" srcset="img/show-stuttgart-2026-1200.jpg 1200w, img/show-stuttgart-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:60% 40%" data-cap="Executive teaching &mdash; CEIBS Global EMBA, Stuttgart, 2026" alt="Robert MacKenzie presenting to a CEIBS Global Executive MBA class">
-        <img src="img/show-reinvent-2023-1200.jpg" srcset="img/show-reinvent-2023-1200.jpg 1200w, img/show-reinvent-2023.jpg 1536w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 45%" data-cap="Speaking &mdash; AWS re:Invent, 2023" alt="Robert MacKenzie speaking on stage">
+        <div class="collage nio" role="img" style="--pos:40% 50%" data-cap="Advisory board &mdash; Nio Robotics, France, 2026" aria-label="Robert MacKenzie in the Nio Robotics lab, pointing at a robot and a test pipe, next to a close-up of two legged robots">
+          <img src="img/show-nio-2026-1200.jpg" srcset="img/show-nio-2026-1200.jpg 1200w, img/show-nio-2026.jpg 2000w" sizes="(max-width:440px) 100vw, 66vw" loading="lazy" decoding="async" style="--pos:0% 50%" alt="">
+          <img src="img/show-nio-robots-2026.jpg" loading="lazy" decoding="async" style="--pos:50% 20%" alt="">
+        </div>
+        <div class="collage pair" role="img" data-cap="Keynote and panel moderation &mdash; Davos Tech Summit, 2026" aria-label="Robert MacKenzie speaking and moderating at the Davos Tech Summit">
+          <img src="img/show-dts-speaker-2026.jpg" loading="lazy" decoding="async" style="--pos:50% 100%" alt="">
+          <img src="img/show-dts-moderator-2026.jpg" loading="lazy" decoding="async" style="--pos:20% 90%" alt="">
+        </div>
+        <img src="img/show-ceibs-2026-1200.jpg" srcset="img/show-ceibs-2026-1200.jpg 1200w, img/show-ceibs-2026.jpg 1600w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 54%" data-cap="Executive teaching &mdash; CEIBS DBA, 2026" alt="Robert MacKenzie teaching an executive programme at CEIBS">
+        <img src="img/show-summit-2026-1200.jpg" srcset="img/show-summit-2026-1200.jpg 1200w, img/show-summit-2026.jpg 2000w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 64%" data-cap="Panel moderation &mdash; Machine Intelligence Summit, 2026" alt="Robert MacKenzie on stage with the panel, giving a thumbs-up">
+        <img src="img/show-mobilitat-2026-1200.jpg" srcset="img/show-mobilitat-2026-1200.jpg 1200w, img/show-mobilitat-2026.jpg 1600w" sizes="100vw" loading="lazy" decoding="async" style="--pos:50% 78%" data-cap="Panel &mdash; La Nova Mobilitat, 2026" alt="Panel discussion with Robert MacKenzie in a historic machine hall">
       </div>
       <div class="wrap show-bar">
         <figcaption>Moderating a robotics CEO roundtable &mdash; AI House Davos, during WEF 2026</figcaption>
@@ -327,6 +364,23 @@ footer{background:var(--block-bg);color:var(--block-fg)}
         <li><span class="mark"></span>Advisory to <a href="https://www.macncheesegames.com/" target="_blank" rel="noopener">Mac n Cheese Games</a>, an independent games studio</li>
       </ul>
       <p class="eng-note">Other clients are described without names as a matter of course. References are available on request.</p>
+    </section>
+
+    <hr class="rule">
+
+    <section class="pad" id="ecosystem">
+      <p class="label"><span class="mark"></span>In the ecosystem, 2026</p>
+      <ul class="eco">
+        <li><img src="img/eco-duatic-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Robert MacKenzie beside a humanoid robot at Duatic"><b>Duatic</b><span>Company visit</span></li>
+        <li><img src="img/eco-nio-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 0%" alt="Robert MacKenzie kneeling next to legged robots at Nio Robotics"><b>Nio Robotics</b><span>Advisory board</span></li>
+        <li><img src="img/eco-digitalnight-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 60%" alt="Robert MacKenzie with the audience at Digital Night Winterthur"><b>Digital Night Winterthur</b><span>Talk on agentic and physical AI</span></li>
+        <li><img src="img/eco-flexion-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Robert MacKenzie in front of the Flexion Robotics sign"><b>Flexion Robotics</b><span>Company visit</span></li>
+        <li><img src="img/eco-pingpong-2026.jpg" loading="lazy" decoding="async" style="object-position:70% 50%" alt="Robert MacKenzie playing table tennis against a robot, the robot leading 1:0"><b>Table tennis robot</b><span>Robot 1, Robert 0</span></li>
+        <li><img src="img/eco-swissgames-2026.jpg" loading="lazy" decoding="async" style="object-position:40% 40%" alt="Robert MacKenzie at the Swiss Games Hub"><b>Swiss Games Hub</b><span>Games ecosystem</span></li>
+        <li><img src="img/eco-summit-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 25%" alt="Robert MacKenzie with two fellow speakers at the Machine Intelligence Summit"><b>Machine Intelligence Summit</b><span>With fellow speakers</span></li>
+        <li><img src="img/eco-rotr-2026.jpg" loading="lazy" decoding="async" style="object-position:50% 45%" alt="Robert MacKenzie with the audience of the Robotics on the Rise keynote"><b>Robotics on the Rise</b><span>Keynote audience</span></li>
+      </ul>
+      <p class="eng-note">Company visits, stages, and rooms across robotics, AI, and games. A company visit does not imply a client relationship.</p>
     </section>
 
     <!-- insights:start -->
@@ -383,7 +437,7 @@ footer{background:var(--block-bg);color:var(--block-fg)}
 (function(){
   var show=document.querySelector('.show');
   if(!show) return;
-  var frame=show.querySelector('.show-frame'), slides=[].slice.call(frame.querySelectorAll('img'));
+  var frame=show.querySelector('.show-frame'), slides=[].slice.call(frame.children);
   var cap=show.querySelector('figcaption'), ctl=show.querySelector('.show-ctl'), pp=show.querySelector('.show-pp');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur=0, dots=[], caps=[], why={held:false,hover:false,away:true,hidden:document.hidden};

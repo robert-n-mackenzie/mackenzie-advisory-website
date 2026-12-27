@@ -14,13 +14,19 @@ CSS custom properties on `:root`; `--accent` / `--block-accent` control the gree
 | `m-robot.jpg`, `m-panel.jpg`, `m-stage.jpg`, `m-davos.jpg` | hero mosaic |
 | `headshot.jpg` | About |
 | `show-*.jpg` (+ `-1200` versions) | full-width band: slideshow of recent engagements and appearances |
+| `davos-*-2026.jpg` | three smaller photos in the Davos collage (first slide) |
+| `eco-*.jpg` | photo grid "In the ecosystem" (800 px wide) |
+| `show-lab-2026`, `show-pingpong-2026`, `show-stuttgart-2026`, `show-reinvent-2023` | out of the slideshow since 27.12.2026 (kept) |
 | `band-teaching.jpg` | not used since the slideshow (kept; was the single band photo) |
 | `logo-horizontal*.svg`, `monogram.svg` | header, footer, favicon |
 
 Originals: `../Media/photos/events/` and `../Media/photos/portraits/`. Logo masters: `../Media/`.
 
 ### Slideshow
-One `<img>` per photo inside `.show-frame` in `index.html`; the first one carries `class="on"`.
+One child of `.show-frame` in `index.html` per slide: an `<img>`, or a `<div class="collage">` holding
+several. The first one carries `class="on"`. The collage grid changes at 1800 px (CSS `.collage`);
+`.collage.pair` shows two photos side by side.
+`.collage.nio` keeps the left photo at full height, so head and robot both stay in frame; up to 440 px it stands alone.
 Each line sets its crop focus (`style="--pos:50% 40%"`, horizontal then vertical) and its
 caption (`data-cap`). Indicators and pause button are built by the script at the bottom of
 the page. Timing: 7 s per photo (`--dwell` on `.band figure`), 1.8 s crossfade.
@@ -28,13 +34,33 @@ the page. Timing: 7 s per photo (`--dwell` on `.band figure`), 1.8 s crossfade.
 | Slide image | Original in `../Media/photos/events/` |
 |---|---|
 | `show-davos-2026` | `2026.01 World Economic Forum - Robotics, Physical AI Roundtable AI House.png` (badges already removed) |
+| `davos-aihouse-2026` (mirrored back so the sign reads correctly) | `2026.01 World Economic Forum - AI House selfie (20260121_125211).jpg` |
+| `davos-panel-2026`, `davos-talk-2026` | `WEF Panel.jpg`, `WEF Yan Lecun.jpg`, still in `img/`, not yet filed in `Media` |
 | `show-summit-2026` | `2026.11 Machine Intelligence Summit - Moderator 02.jpg` |
-| `show-lab-2026` | `2026.11 Nio Robotics - Advisor 02.jpg` |
+| `show-nio-2026` (cropped top and bottom), `show-lab-2026` | `2026.11 Nio Robotics - Advisor 02.jpg` |
+| `show-nio-robots-2026` (close-up of the robots) | `2026.11 Nio Robotics - Advisor 01.jpg` |
 | `show-ceibs-2026` | `2026.06 CEIBS - Robotics & Executive Thinking.JPG` |
 | `show-keynote-2026` | `2026.03 Robotics on the Rise - Keynote (Bild-4).jpg` |
+| `show-dts-speaker-2026`, `show-dts-moderator-2026` | `Speaker Davos Tech Summit.jpg`, `Moderator Davos Tech Summit.jpg`, still in `img/` |
+| `show-mobilitat-2026` | `MacKenzie Panel 2.jpg`, still in `img/` |
 | `show-pingpong-2026` | `2026.06 - Playing against a ping pong robot.png` |
 | `show-stuttgart-2026` | `2026.02 CEIBS Stuttgart - Global Executive MBA 01.jpeg` |
 | `show-reinvent-2023` | `2023.11 AWS reInvent - Speaking 01 (IMG-20231128-WA0014).jpg` |
+
+### Ecosystem grid
+Section `#ecosystem`, one `<li>` per tile: photo, name, one-line caption. Crop focus is `object-position`.
+Company visits are captioned as visits, and the note below says a visit is not a client relationship.
+
+| Tile | Original (`../Media/photos/events/` unless noted) |
+|---|---|
+| `eco-duatic-2026` | `Duatic.jpg`, still in `img/` |
+| `eco-nio-2026` | `2026.11 Nio Robotics - Advisor 01.jpg` (cropped) |
+| `eco-digitalnight-2026` | `2026.05 Digital Night Winterthur - Agentic & Physical AI.png` |
+| `eco-flexion-2026` | `Flexion Robotics visit.jpg`, still in `img/` |
+| `eco-pingpong-2026` | `2026.06 - Playing against a ping pong robot.png` |
+| `eco-swissgames-2026` | `Swiss Games Hub.jpeg`, still in `img/` |
+| `eco-summit-2026` | `2026.11 Machine Intelligence Summit - With panellists.jpeg` |
+| `eco-rotr-2026` | `2026.03 Robotics on the Rise - Keynote, selfie with audience.jpg` |
 
 To add a photo: export a large version (2000–2400 px wide, or the original width if smaller)
 and a 1200 px version, JPEG quality ~75, **without metadata** — phone photos carry GPS
