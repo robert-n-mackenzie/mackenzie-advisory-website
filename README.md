@@ -35,14 +35,14 @@ the page. Timing: 7 s per photo (`--dwell` on `.band figure`), 1.8 s crossfade.
 |---|---|
 | `show-davos-2026` | `2026.01 World Economic Forum - Robotics, Physical AI Roundtable AI House.png` (badges already removed) |
 | `davos-aihouse-2026` (mirrored back so the sign reads correctly) | `2026.01 World Economic Forum - AI House selfie (20260121_125211).jpg` |
-| `davos-panel-2026`, `davos-talk-2026` | `WEF Panel.jpg`, `WEF Yan Lecun.jpg`, still in `img/`, not yet filed in `Media` |
+| `davos-panel-2026`, `davos-talk-2026` | `2026.01 World Economic Forum - AI panel.jpg`, `2026.01 World Economic Forum - Yann LeCun session.jpg` |
 | `show-summit-2026` | `2026.11 Machine Intelligence Summit - Moderator 02.jpg` |
 | `show-nio-2026` (cropped top and bottom), `show-lab-2026` | `2026.11 Nio Robotics - Advisor 02.jpg` |
 | `show-nio-robots-2026` (close-up of the robots) | `2026.11 Nio Robotics - Advisor 01.jpg` |
 | `show-ceibs-2026` | `2026.06 CEIBS - Robotics & Executive Thinking.JPG` |
 | `show-keynote-2026` | `2026.03 Robotics on the Rise - Keynote (Bild-4).jpg` |
-| `show-dts-speaker-2026`, `show-dts-moderator-2026` | `Speaker Davos Tech Summit.jpg`, `Moderator Davos Tech Summit.jpg`, still in `img/` |
-| `show-mobilitat-2026` | `MacKenzie Panel 2.jpg`, still in `img/` |
+| `show-dts-speaker-2026`, `show-dts-moderator-2026` | `2026.07 Davos Tech Summit - Speaker.jpg`, `2026.07 Davos Tech Summit - Moderator.jpg` |
+| `show-mobilitat-2026` | `2026.04 La Nova Mobilitat - Panel 02.jpg` |
 | `show-pingpong-2026` | `2026.06 - Playing against a ping pong robot.png` |
 | `show-stuttgart-2026` | `2026.02 CEIBS Stuttgart - Global Executive MBA 01.jpeg` |
 | `show-reinvent-2023` | `2023.11 AWS reInvent - Speaking 01 (IMG-20231128-WA0014).jpg` |
@@ -51,14 +51,14 @@ the page. Timing: 7 s per photo (`--dwell` on `.band figure`), 1.8 s crossfade.
 Section `#ecosystem`, one `<li>` per tile: photo, name, one-line caption. Crop focus is `object-position`.
 Company visits are captioned as visits, and the note below says a visit is not a client relationship.
 
-| Tile | Original (`../Media/photos/events/` unless noted) |
+| Tile | Original in `../Media/photos/events/` |
 |---|---|
-| `eco-duatic-2026` | `Duatic.jpg`, still in `img/` |
+| `eco-duatic-2026` | `2026.03 Selfie with robot (20260303_121022).jpg` |
 | `eco-nio-2026` | `2026.11 Nio Robotics - Advisor 01.jpg` (cropped) |
 | `eco-digitalnight-2026` | `2026.05 Digital Night Winterthur - Agentic & Physical AI.png` |
-| `eco-flexion-2026` | `Flexion Robotics visit.jpg`, still in `img/` |
+| `eco-flexion-2026` | `2026.03 Flexion Robotics - Company visit.jpg` |
 | `eco-pingpong-2026` | `2026.06 - Playing against a ping pong robot.png` |
-| `eco-swissgames-2026` | `Swiss Games Hub.jpeg`, still in `img/` |
+| `eco-swissgames-2026` | `2026.03 Swiss Games Hub - Selfie.jpeg` |
 | `eco-summit-2026` | `2026.11 Machine Intelligence Summit - With panellists.jpeg` |
 | `eco-rotr-2026` | `2026.03 Robotics on the Rise - Keynote, selfie with audience.jpg` |
 
