@@ -17,6 +17,7 @@ CSS custom properties on `:root`; `--accent` / `--block-accent` control the gree
 | `davos-*-2026.jpg` | three smaller photos in the Davos collage (first slide) |
 | `eco-*.jpg` | photo grid "In the ecosystem" (800 px wide) |
 | `show-lab-2026`, `show-pingpong-2026`, `show-stuttgart-2026`, `show-reinvent-2023` | out of the slideshow since 27.12.2026 (kept) |
+| `show-mobilitat-2026` | out of the slideshow since 02.01.2027 (kept); replaced by `show-product-festival-2026` |
 | `band-teaching.jpg` | not used since the slideshow (kept; was the single band photo) |
 | `logo-horizontal*.svg`, `monogram.svg` | header, footer, favicon |
 
@@ -43,6 +44,7 @@ the page. Timing: 7 s per photo (`--dwell` on `.band figure`), 1.8 s crossfade.
 | `show-keynote-2026` | `2026.03 Robotics on the Rise - Keynote (Bild-4).jpg` |
 | `show-dts-speaker-2026`, `show-dts-moderator-2026` | `2026.07 Davos Tech Summit - Speaker.jpg`, `2026.07 Davos Tech Summit - Moderator.jpg` |
 | `show-mobilitat-2026` | `2026.04 La Nova Mobilitat - Panel 02.jpg` |
+| `show-product-festival-2026` | `2026.11 Product Festival Zürich - Talk, audience with phones (AQ8A5298).jpg` |
 | `show-pingpong-2026` | `2026.06 - Playing against a ping pong robot.png` |
 | `show-stuttgart-2026` | `2026.02 CEIBS Stuttgart - Global Executive MBA 01.jpeg` |
 | `show-reinvent-2023` | `2023.11 AWS reInvent - Speaking 01 (IMG-20231128-WA0014).jpg` |
