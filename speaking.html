@@ -254,16 +254,31 @@ footer{background:var(--block-bg);color:var(--block-fg)}
   .nav{gap:6px 18px}
   .nav a{letter-spacing:.14em}
 }
+/* ---- frozen header: on phones the logo scrolls away and only the menu row stays ---- */
+.top{--pt:clamp(22px,3.2vw,34px);position:sticky;top:calc(14px - var(--pt));z-index:20;
+  padding-block:var(--pt) 14px;margin-bottom:clamp(8px,1.8vw,20px);background:var(--ground);
+  box-shadow:0 0 0 100vmax var(--ground);clip-path:inset(0 -100vmax);border-bottom:0}
+html{scroll-padding-top:96px}
+@media (max-width:760px){
+  .top{--pt:18px;top:-68px;display:block;padding-block:var(--pt) 0;margin-bottom:10px}
+  .logo{display:block;width:176px;height:46px;aspect-ratio:auto}
+  .nav{flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:4px}
+  .nav a{letter-spacing:.05em;padding-block:13px;white-space:nowrap}
+  html{scroll-padding-top:60px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}}
 
 /* ---- speaking page ---- */
-.nav a[aria-current]{color:var(--ink);border-bottom:1px solid var(--accent)}
+.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:9px}
 .sp-hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4.4vw,60px);align-items:center;padding-block:clamp(14px,2vw,26px) clamp(40px,5vw,68px)}
 .sp-hero .lede{font-size:clamp(30px,3.9vw,50px)}
 .sp-hero video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
 .btn{display:inline-block;margin-top:1.6em;background:var(--accent);color:var(--ground);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:2px}
 .btn:hover{background:var(--accent-soft)}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.or{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:14px 0 0;font-size:14.5px;color:var(--muted)}#mail{color:var(--ink);overflow-wrap:anywhere}
+#copy{font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--accent);padding:6px 0 2px;cursor:pointer}
+#copy:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .rooms figure{margin:0;position:relative;grid-column:span 2;overflow:hidden}
 .rooms figure:first-child{grid-column:1/-1}
@@ -301,6 +316,7 @@ footer{background:var(--block-bg);color:var(--block-fg)}
       <h1 class="lede">Complex technology, made visible.</h1>
       <p class="sub">Keynotes, moderation, and executive education on robotics, AI, and the leadership they demand.</p>
       <a class="btn" href="mailto:robert@mackenzie-advisory.ch?subject=Speaking%20enquiry">Invite Robert to speak</a>
+      <p class="or"><span id="mail">robert@mackenzie-advisory.ch</span> <button type="button" id="copy">Copy address</button></p>
     </div>
     <video controls playsinline preload="metadata" poster="img/speak-festival-audience.jpg" aria-label="Speaker clip, 68 seconds, captioned"><source src="speaker-clip.mp4" type="video/mp4"></video>
   </div>
@@ -357,5 +373,12 @@ footer{background:var(--block-bg);color:var(--block-fg)}
     <p class="foot-meta">MacKenzie Executive Advisory GmbH<br>CHE-284.744.780 &middot; Zürich, Switzerland</p>
   </div>
 </footer>
+<script>
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget,m=document.getElementById('mail');
+  try{await navigator.clipboard.writeText(m.textContent);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(m);b.textContent='Address selected'}
+  setTimeout(()=>b.textContent='Copy address',2500)})
+</script>
 </body>
 </html>
