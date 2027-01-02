@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speaking, Robert MacKenzie</title>
+<meta name="description" content="Keynotes, moderation, and executive education on robotics, AI, and the leadership they demand. Dr. Robert MacKenzie, Zürich.">
+<link rel="canonical" href="https://mackenzie-advisory.ch/speaking.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speaking, Robert MacKenzie">
+<meta property="og:description" content="Keynotes, moderation, and executive education on robotics, AI, and the leadership they demand.">
+<meta property="og:url" content="https://mackenzie-advisory.ch/speaking.html">
+<meta property="og:image" content="https://mackenzie-advisory.ch/img/speak-festival-audience.jpg">
+<link rel="icon" href="img/monogram.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E8EAEB; --paper:#FFFFFF; --ink:#14171A; --muted:#5F666C;
+  --rule:#C9CDD0; --hair:#D6DADC;
+  --accent:#12614A; --accent-soft:#1B7A5E;
+  --block-bg:#000000; --block-fg:#FFFFFF; --block-muted:#9EA4A9; --block-rule:#2E3234;
+  --block-accent:#63D3A8;
+  --logo-light:url("img/logo-horizontal.svg"); --logo-dark:url("img/logo-horizontal-white.svg");
+  --logo-on-ground:var(--logo-light); --logo-on-block:var(--logo-dark);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --pad:clamp(20px,5vw,72px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1113; --paper:#161A1D; --ink:#EDEFF1; --muted:#9BA2A8;
+    --rule:#2B3034; --hair:#22272A;
+    --accent:#63D3A8; --accent-soft:#7FDCB8;
+    --block-bg:#E9EBEC; --block-fg:#14171A; --block-muted:#5D6469; --block-rule:#C7CBCE;
+    --block-accent:#12614A;
+    --logo-on-ground:var(--logo-dark); --logo-on-block:var(--logo-light);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1113; --paper:#161A1D; --ink:#EDEFF1; --muted:#9BA2A8;
+  --rule:#2B3034; --hair:#22272A;
+  --accent:#63D3A8; --accent-soft:#7FDCB8;
+  --block-bg:#E9EBEC; --block-fg:#14171A; --block-muted:#5D6469; --block-rule:#C7CBCE;
+  --block-accent:#12614A;
+  --logo-on-ground:var(--logo-dark); --logo-on-block:var(--logo-light);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+.wrap{max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
+
+/* ---- shared type ---- */
+.label{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted)}
+.mark{display:inline-block;width:7px;height:7px;background:var(--accent);
+  vertical-align:.09em;margin-right:.75em;border-radius:1px;flex:0 0 auto}
+.block .mark{background:var(--block-accent)}
+h2{font-size:clamp(22px,2.4vw,28px);font-weight:600;letter-spacing:-.018em;
+  margin:0;text-wrap:balance}
+p{margin:0}
+
+/* ---- header ---- */
+.top{padding-block:clamp(22px,3.2vw,34px);display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:14px 28px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 26px}
+.nav a{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;
+  text-transform:uppercase;text-decoration:none;color:var(--muted);padding-block:6px;
+  transition:color .16s ease}
+.nav a:hover{color:var(--ink)}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+html{scroll-behavior:smooth}
+.logo{width:clamp(176px,17vw,212px);aspect-ratio:367.77/96;
+  background:var(--logo-on-ground) center/contain no-repeat}
+
+/* ---- hero ---- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4.4vw,60px);
+  align-items:end;padding-block:clamp(14px,2vw,26px) clamp(46px,6vw,80px)}
+.lede{font-size:clamp(30px,4.3vw,54px);line-height:1.1;font-weight:600;
+  letter-spacing:-.03em;margin:.42em 0 0;text-wrap:balance;max-width:16ch}
+.sub{margin-top:1.1em;font-size:clamp(16px,1.35vw,18px);color:var(--muted);max-width:34ch}
+.hero figure{margin:0}
+.mosaic{display:grid;grid-template-columns:1.18fr 1fr;grid-template-rows:repeat(3,1fr);
+  gap:6px;height:clamp(300px,36vw,452px)}
+.mosaic>div{position:relative;overflow:hidden;min-height:0;background:var(--rule)}
+.mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic .m1{grid-row:1/4}
+.mosaic .m1 img{object-position:46% 34%}
+.mosaic .m2 img{object-position:52% 40%}
+.mosaic .m3 img{object-position:58% 48%}
+.mosaic .m4 img{object-position:56% 46%}
+.credit{margin-top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  color:var(--muted)}
+
+/* ---- services block ---- */
+.block{background:var(--block-bg);color:var(--block-fg)}
+.block .label{color:var(--block-muted)}
+.block-in{padding-block:clamp(48px,6.4vw,86px)}
+.svc{margin-top:clamp(26px,3.4vw,42px);border-top:1px solid var(--block-rule)}
+.svc-row{display:grid;grid-template-columns:minmax(200px,.72fr) 1.28fr;
+  gap:clamp(12px,2.6vw,48px);padding-block:clamp(20px,2.5vw,30px);
+  border-bottom:1px solid var(--block-rule)}
+.svc-row h3{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:600;letter-spacing:-.012em}
+.svc-row p{color:var(--block-muted);max-width:58ch}
+.svc-row em{font-style:normal;color:var(--block-accent);font-weight:500}
+
+/* ---- generic section ---- */
+section.pad{padding-block:clamp(48px,6.4vw,86px)}
+.rule{border:0;border-top:1px solid var(--hair);margin:0}
+
+/* ---- about ---- */
+.about{display:grid;grid-template-columns:300px 1fr;gap:clamp(26px,4vw,64px);
+  align-items:start;margin-top:clamp(22px,3vw,34px)}
+.about img{width:100%;aspect-ratio:1;object-fit:cover}
+.prose p{max-width:62ch;font-size:17px}
+.prose p + p{margin-top:1.05em}
+.prose .now{color:var(--muted)}
+
+/* ---- engagements ---- */
+.eng{margin:clamp(20px,2.6vw,30px) 0 0;padding:0;list-style:none;
+  border-top:1px solid var(--rule)}
+.eng li{padding-block:15px;border-bottom:1px solid var(--hair);
+  font-size:16px;min-width:0;overflow-wrap:anywhere}
+.eng a{text-decoration:none;border-bottom:1px solid var(--accent);
+  transition:color .16s ease}
+.eng a:hover{color:var(--accent)}
+.eng a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.eng-note{margin-top:18px;font-size:13.5px;color:var(--muted);max-width:60ch}
+
+/* ---- insights (list written by scripts/update_insights.py) ---- */
+.insights li{display:flex;align-items:baseline}
+.insights li .mark{flex:0 0 auto}
+.insights li>div{min-width:0}
+.insights .w-meta{display:block;margin-top:4px;font-size:14px;color:var(--muted);max-width:70ch}
+.insights .w-stats{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.05em;color:var(--muted)}
+.more{margin-top:0}
+.more>.insights{margin-top:0;border-top:0}
+.more summary{list-style:none;cursor:pointer;display:inline-block;margin-top:18px;
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--accent);padding-bottom:3px}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{color:var(--accent)}
+.more summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.more .when-open,.more[open] .when-closed{display:none}
+.more[open] .when-open{display:inline}
+.insights-links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px}
+.insights-links a{font-size:16px;text-decoration:none;border-bottom:2px solid var(--accent);
+  padding-bottom:2px;transition:color .16s ease}
+.insights-links a:hover{color:var(--accent)}
+.insights-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---- speaking band: slow crossfade slideshow ---- */
+.band figure{margin:0;--dwell:7s}
+.show-frame{position:relative;overflow:hidden;height:clamp(220px,41vw,600px);
+  background:var(--rule)}
+.show-frame>*{position:absolute;inset:0;width:100%;height:100%;
+  transform-origin:var(--pos,50% 40%);opacity:0;transition:opacity 1.8s ease-in-out}
+.show-frame img{object-fit:cover;object-position:var(--pos,50% 40%)}
+.show-frame>.on{opacity:1;animation:drift calc(var(--dwell) + 1.8s) linear both}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.035)}}
+/* collage slide: a = group, b = selfie, c = panel, d = talk */
+.collage{display:grid;gap:6px;background:var(--ground);grid-template-columns:repeat(50,1fr);
+  grid-template-rows:1.25fr 1fr}
+.collage img{width:100%;height:100%;min-width:0;min-height:0}
+.collage .a{grid-area:1/1/2/34} .collage .b{grid-area:1/34/2/51}
+.collage .c{grid-area:2/1/3/30} .collage .d{grid-area:2/30/3/51}
+@media (min-width:1800px){
+  .collage{grid-template-rows:1fr 1fr}
+  .collage .a{grid-area:1/1/3/30} .collage .c{grid-area:1/30/2/51}
+  .collage .b{grid-area:2/30/3/40} .collage .d{grid-area:2/40/3/51}
+}
+.show-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-top:10px}
+.band figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  color:var(--muted);min-width:0;display:grid}
+.band figcaption span{grid-area:1/1;opacity:0;transition:opacity 1s ease}
+.band figcaption span.on{opacity:1}
+.show-ctl{display:flex;align-items:center;gap:2px;flex:0 0 auto}
+.show-ctl[hidden]{display:none}
+.show-ctl button{appearance:none;border:0;background:none;padding:0;margin:0;
+  color:var(--muted);cursor:pointer;border-radius:2px}
+.show-ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.show-dot{position:relative;width:26px;height:20px}
+.show-dot::before,.show-dot i{content:"";position:absolute;left:3px;right:3px;top:9px;
+  height:2px;background:var(--muted);opacity:.35}
+.show-dot i{background:var(--accent);opacity:1;transform:scaleX(0);transform-origin:left}
+.show-dot.on i{animation:fill var(--dwell) linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.show-pp{width:22px;height:20px;display:grid;place-items:center;margin-left:6px}
+.show-pp:hover{color:var(--ink)}
+.show-pp svg{width:10px;height:10px;fill:currentColor}
+.show-pp .i-play,.show.held .show-pp .i-pause{display:none}
+.show.held .show-pp .i-play{display:block}
+.show.paused .show-frame>.on,.show.paused .show-dot.on i{animation-play-state:paused}
+
+.collage.pair{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+/* Nio: the left photo keeps its full height (head and robot); the close-up fills the rest */
+.collage.nio{display:flex}
+.collage.nio img:first-child{flex:none;width:auto;aspect-ratio:1.62}
+.collage.nio img:last-child{flex:1;width:0}
+@media (max-width:440px){.collage.nio img:first-child{width:100%;aspect-ratio:auto}
+  .collage.nio img:last-child{display:none}}
+
+/* ---- ecosystem photo grid ---- */
+.eco{list-style:none;margin:clamp(20px,2.6vw,30px) 0 0;padding:0;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:22px 10px}
+.eco img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:9px}
+.eco b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.eco span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+@media (max-width:860px){.eco{grid-template-columns:1fr 1fr}}
+
+/* ---- contact ---- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(22px,3vw,56px);align-items:start}
+.contact h2{max-width:24ch;margin-top:.55em;
+  font-size:clamp(21px,2vw,26px);font-weight:600;line-height:1.28}
+.links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.links a{font-size:17px;text-decoration:none;border-bottom:2px solid var(--accent);
+  padding-bottom:2px;transition:color .16s ease,border-color .16s ease}
+.links a:hover{color:var(--accent)}
+.links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ---- footer ---- */
+footer{background:var(--block-bg);color:var(--block-fg)}
+.foot-in{padding-block:clamp(34px,4.2vw,52px);display:flex;flex-wrap:wrap;
+  gap:22px 40px;align-items:center;justify-content:space-between}
+.foot-in>*{min-width:0}
+.foot-logo{width:min(168px,54vw);aspect-ratio:367.77/96;flex:0 0 auto;
+  background:var(--logo-on-block) center/contain no-repeat}
+.foot-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--block-muted);text-align:right;
+  line-height:2;overflow-wrap:anywhere}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;align-items:start}
+  .hero figure{order:-1}
+  .mosaic{height:clamp(320px,74vw,420px)}
+  .lede{max-width:20ch}
+  .about{grid-template-columns:1fr}
+  .about img{max-width:280px}
+  .svc-row{grid-template-columns:1fr;gap:8px}
+  .contact{grid-template-columns:1fr;align-items:start}
+  .show-bar{flex-direction:column;align-items:stretch;gap:4px}
+  .show-ctl{margin-left:-3px}
+  .foot-in{justify-content:flex-start}
+  .foot-meta{text-align:left}
+}
+@media (max-width:520px){
+  .nav{gap:6px 18px}
+  .nav a{letter-spacing:.14em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}}
+
+/* ---- speaking page ---- */
+.nav a[aria-current]{color:var(--ink);border-bottom:1px solid var(--accent)}
+.sp-hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4.4vw,60px);align-items:center;padding-block:clamp(14px,2vw,26px) clamp(40px,5vw,68px)}
+.sp-hero .lede{font-size:clamp(30px,3.9vw,50px)}
+.sp-hero video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
+.btn{display:inline-block;margin-top:1.6em;background:var(--accent);color:var(--ground);text-decoration:none;font-weight:600;padding:13px 22px;border-radius:2px}
+.btn:hover{background:var(--accent-soft)}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.rooms figure{margin:0;position:relative;grid-column:span 2;overflow:hidden}
+.rooms figure:first-child{grid-column:1/-1}
+.rooms img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}
+.rooms figure:first-child img{aspect-ratio:auto;height:clamp(240px,40vw,580px);object-position:50% 22%}
+.rooms figcaption{position:absolute;left:0;bottom:0;background:rgba(14,17,19,.84);color:#fff;font-size:13.5px;line-height:1.4;padding:8px 14px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.4vw,52px);margin-top:clamp(22px,3vw,34px)}
+.why h3{margin:0 0 .5em;font-size:clamp(18px,1.7vw,22px);font-weight:600;letter-spacing:-.012em;border-top:2px solid var(--accent);padding-top:16px}
+.why p{color:var(--muted)}
+.talks{list-style:none;margin:0;padding:0}.talks li{font-size:17px;line-height:1.45}.talks li+li{margin-top:.7em}
+.dates{list-style:none;margin:clamp(20px,2.6vw,30px) 0 0;padding:0;border-top:1px solid var(--rule)}
+.dates li{display:grid;grid-template-columns:64px 1fr;padding-block:13px;border-bottom:1px solid var(--hair)}
+.yr{margin:clamp(24px,3vw,36px) 0 0;font-size:18px;font-weight:600}.yr+.dates{margin-top:12px}
+.dates .m{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+.dates div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:4px 28px}
+.dates b{font-weight:600}.dates div span{color:var(--muted)}
+.kit{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:clamp(20px,3vw,44px);align-items:start;margin-top:clamp(22px,3vw,34px)}
+.kit p{max-width:60ch;font-size:17px}.kit figure{margin:0}.kit img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.kit a{display:inline-block;margin-top:10px;font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--accent)}
+@media(max-width:860px){.sp-hero,.why{grid-template-columns:1fr}.kit{grid-template-columns:1fr 1fr}.kit>div{grid-column:1/-1}}
+@media(max-width:600px){.rooms figure{grid-column:1/-1}.dates div{grid-template-columns:1fr}.dates li{grid-template-columns:50px 1fr}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a href="/" class="logo" aria-label="MacKenzie Executive Advisory, home"></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="/#services">Services</a><a href="speaking.html" aria-current="page">Speaking</a><a href="/#about">About</a><a href="/#insights">Insights</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap sp-hero">
+    <div>
+      <p class="label"><span class="mark"></span>Speaking</p>
+      <h1 class="lede">Complex technology, made visible.</h1>
+      <p class="sub">Keynotes, moderation, and executive education on robotics, AI, and the leadership they demand.</p>
+      <a class="btn" href="mailto:robert@mackenzie-advisory.ch?subject=Speaking%20enquiry">Invite Robert to speak</a>
+    </div>
+    <video controls playsinline preload="metadata" poster="img/speak-festival-audience.jpg" aria-label="Speaker clip, 68 seconds, captioned"><source src="speaker-clip.mp4" type="video/mp4"></video>
+  </div>
+
+  <div class="rooms">
+    <figure><img src="img/speak-arms.jpg" alt="Robert MacKenzie on stage with both arms raised"><figcaption>Product Festival Zürich, 2026. Talk</figcaption></figure>
+    <figure><img src="img/speak-summit-room.jpg" loading="lazy" alt="Full room at the Machine Intelligence Summit" style="object-position:50% 100%"><figcaption>Machine Intelligence Summit, 2026. Panel moderation</figcaption></figure>
+    <figure><img src="img/speak-ceibs-room.jpg" loading="lazy" alt="Robert MacKenzie teaching a full classroom of executives at CEIBS"><figcaption>CEIBS DBA, 2026. Executive session</figcaption></figure>
+    <figure><img src="img/show-keynote-2026.jpg" loading="lazy" alt="Robert MacKenzie giving a keynote, seen from the audience"><figcaption>Robotics on the Rise, 2026. Keynote</figcaption></figure>
+  </div>
+
+  <div class="wrap"><section class="pad">
+    <h2>What your audience gets</h2>
+    <div class="why">
+      <div><h3>Pictures that stick</h3><p>A Ferrari pulling a carriage. A robot that falls down the stairs once a week. Hard ideas become images people still use on Monday.</p></div>
+      <div><h3>Told by someone who built it</h3><p>Two decades of turning difficult technology into products, including five years on the C-team at ANYbotics. First-hand stories, including what went wrong.</p></div>
+      <div><h3>Skills, not just slides</h3><p>Trained as a trainer and workshop facilitator, with leadership seminars at more than 100 conferences and events. Sessions are designed so that people can use what they learn.</p></div>
+    </div>
+  </section></div>
+
+  <div class="block" id="talks"><div class="wrap block-in">
+    <h2>Talks and sessions</h2>
+    <div class="svc"><div class="svc-row"><h3>Executive leadership</h3><ul class="talks"><li>Executive Strategic Thinking for Robotics &amp; AI</li><li>Executive Thinking, Robotics, Physical AI, and Innovation</li><li>Organizational and Team Leadership in the Era of Robotics and AI</li></ul></div><div class="svc-row"><h3>Robotics and physical AI</h3><ul class="talks"><li>The Hidden Complexity of Robotics Companies: How to Succeed and Fundraise</li><li>Beyond the Hype: Strategic Perspectives on AI, Robotics, and Global Investment Trends</li><li>Investing in Robotics (workshop)</li></ul></div><div class="svc-row"><h3>Future of work</h3><ul class="talks"><li>Future of Work with Robotics &amp; AI</li></ul></div><div class="svc-row"><h3>Product and AI-enabled leadership</h3><ul class="talks"><li>Radical Agility: Redesigning the Product Operating Model for an AI-Native World</li></ul></div></div>
+    <p style="margin-top:22px;color:var(--block-muted);max-width:62ch">As a keynote, a moderated panel, an executive session, or a hands-on workshop. Each one is adapted to your audience.</p>
+  </div></div>
+
+  <div class="wrap">
+    <section class="pad" id="engagements">
+      <h2>On stage</h2>
+      <h3 class="yr">2026</h3>
+      <ul class="dates"><li><span class="m">Nov</span><div><b>Product Festival, Zürich</b><span>Talk: Radical Agility</span></div></li><li><span class="m">Nov</span><div><b>Machine Intelligence Summit</b><span>Panel moderation, with ellipsis Venture</span></div></li><li><span class="m">Oct</span><div><b>ellipsis Venture learning event</b><span>Talk: Investing in Robotics and Its Hidden Complexity</span></div></li><li><span class="m">Oct</span><div><b>Zurich Robotics House</b><span>Talk: The Hidden Complexity of Robotics Companies: How to Succeed and Fundraise</span></div></li><li><span class="m">Sep</span><div><b>CEIBS Innovation Switzerland Program, Zürich</b><span>Executive session</span></div></li><li><span class="m">Jul</span><div><b>Davos Tech Summit</b><span>Talk on the hidden complexity in robotics; moderation of the panel on Europe&rsquo;s robotics ecosystem</span></div></li><li><span class="m">Jul</span><div><b>CEIBS Executive MBA, Au ZH</b><span>Executive session: AI and the Future of Work</span></div></li><li><span class="m">Jun</span><div><b>CEIBS DBA, Horgen</b><span>Executive session: Executive Strategic Thinking for Robotics &amp; AI</span></div></li><li><span class="m">Jun</span><div><b>ICRA, Vienna</b><span>Workshop co-organizer: Investing in Robotics</span></div></li><li><span class="m">May</span><div><b>Digital Night Winterthur</b><span>Talk on agentic and physical AI</span></div></li><li><span class="m">Apr</span><div><b>La Nova Mobilitat</b><span>Panel</span></div></li><li><span class="m">Mar</span><div><b>Robotics on the Rise, Liechtenstein</b><span>Keynote at the N&amp;V Capital investor night on robotics</span></div></li><li><span class="m">Mar</span><div><b>London Robotics Summit</b><span>Keynote</span></div></li><li><span class="m">Feb</span><div><b>CEIBS Global Executive MBA, Stuttgart</b><span>Executive session: Beyond the Hype</span></div></li><li><span class="m">Feb</span><div><b>Zurich Robotics House</b><span>Talk: The Hidden Complexity of Robotics Companies: How to Succeed and Fundraise</span></div></li><li><span class="m">Jan</span><div><b>AI House Davos, during WEF 2026</b><span>Moderation of the robotics CEO roundtable on physical AI</span></div></li></ul>
+      <h3 class="yr">2025</h3>
+      <ul class="dates"><li><span class="m">Nov</span><div><b>AI Crossroads: East Meets West in Robotics Innovation, Innovation Park Zurich</b><span>Keynote for the Greater Zurich Area&rsquo;s Chinese Business Network. <a href="https://www.greaterzuricharea.com/en/news/ai-crossroads-east-meets-west-robotics-innovation" target="_blank" rel="noopener">Read the event report</a></span></div></li><li><span class="m">Sep</span><div><b>Zurich Robotics &amp; AI Founders Summit</b><span>Speaker. An AI Startup Center event with AWS and SICTIC, part of the Zurich AI Festival</span></div></li></ul>
+    </section>
+    <hr class="rule">
+    <section class="pad" id="kit">
+      <h2>For event organizers</h2>
+      <div class="kit">
+        <div><p>Dr. Robert MacKenzie turns difficult technology into products people buy, across MedTech, EdTech, AI, robotics, and FinTech. He holds a doctorate from ETH Zürich, spent five years on the C-team at ANYbotics, and was CPO and CTO at Labster. He is a Venture Partner at ellipsis Venture, a lecturer at CEIBS, and the founder of MacKenzie Executive Advisory in Zürich.</p></div>
+        <figure><img src="img/headshot.jpg" loading="lazy" alt="Portrait of Robert MacKenzie"><a href="img/headshot.jpg">Portrait</a></figure>
+        <figure><img src="img/speak-portrait.jpg" loading="lazy" alt="Robert MacKenzie speaking on stage" style="object-position:50% 25%"><a href="img/speak-portrait.jpg">Stage photo</a></figure>
+      </div>
+    </section>
+    <hr class="rule">
+    <section class="pad contact" id="contact">
+      <div><h2 style="margin-top:0">Tell me about your event, your audience, and what you would like them to take home.</h2></div>
+      <div class="links"><a href="mailto:robert@mackenzie-advisory.ch?subject=Speaking%20enquiry">robert@mackenzie-advisory.ch</a><a href="https://www.linkedin.com/company/mackenzie-executive-advisory" target="_blank" rel="noopener">LinkedIn</a></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-logo" role="img" aria-label="MacKenzie Executive Advisory"></div>
+    <p class="foot-meta">MacKenzie Executive Advisory GmbH<br>CHE-284.744.780 &middot; Zürich, Switzerland</p>
+  </div>
+</footer>
+</body>
+</html>

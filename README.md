@@ -141,3 +141,16 @@ git -c http.postBuffer=157286400 -c http.version=HTTP/1.1 -c credential.helper= 
 
 The two `http.*` settings matter for pushes with new photos: without them a push of a few MB
 fails with "the remote end hung up unexpectedly" and nothing arrives on GitHub.
+
+## Speaking page (`speaking.html`, live since 02.01.2027)
+
+Shares the look of `index.html`, but carries its own copy of the styles: change both when the look changes.
+The clip is `speaker-clip.mp4` (720p, captions burned in); master, script and build file are in `../Media/video/speaker-clip/`.
+
+| Image | Original in `Media/photos/events/` |
+|---|---|
+| `speak-festival-audience` | `2026.11 Product Festival Zürich - Talk, audience with phones (AQ8A5298).jpg` |
+| `speak-arms` | `2026.11 Product Festival Zürich - Talk 02, arms raised (AQ8A5253).jpg` |
+| `speak-portrait` | `2026.11 Product Festival Zürich - Talk 05, portrait (AQ8A5276-2).jpg` |
+| `speak-ceibs-room` | `2026.06 CEIBS DBA - Full classroom.jpg` |
+| `speak-summit-room` | `2026.11 Machine Intelligence Summit - Full room.jpg` (cropped) |
